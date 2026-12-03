@@ -24,7 +24,7 @@ accus_H2O = np.linspace(0.025, 0.040, 10) # in m H2O/yr
 temperatures = np.linspace(-60, -50, 10) # in °C
 
 density_profiles_DC = []
-firn_thickness = []
+firn_thickness_li = []
 firn_thickness_co = []
 lid = []
 cod = []
@@ -38,9 +38,9 @@ colormap = plt.cm.autumn
 
 #------------ TEMPERATURE ------------
 for temperature in temperatures:
-    hlt = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density, lock_in_cond='LID')
+    hlt = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density)
     density_profiles_DC.append(hlt['density'])
-    firn_thickness.append(hlt['firn_thk'])
+    firn_thickness_li.append(hlt['firn_thk_li'])
     firn_thickness_co.append(hlt['firn_thk_co'])
     lid.append(hlt['lock_in_dens'])
     cod.append(hlt['close_off_dens'])
@@ -55,7 +55,7 @@ normalized_indices = norm(temperatures)
 for i, profile in enumerate(density_profiles_DC):
     color = colormap(normalized_indices[i])
     axes[0].plot(profile, hlt['depths'], color=color, label=f'Profile {i+1}', linewidth=.75, linestyle='-')
-    axes[0].scatter(lid[i], firn_thickness[i], color=color)
+    axes[0].scatter(lid[i], firn_thickness_li[i], color=color)
     axes[0].scatter(cod[i], firn_thickness_co[i], color=color, marker='^')
 
 # Add a colorbar
@@ -73,7 +73,7 @@ axes[0].set_ylabel('Depth (m)')
 axes[0].set_xlabel(r'Density (g/cm$^3$)')
 axes[0].grid(True)
 
-axes[3].plot(temperatures, firn_thickness, '-o', label='COD')
+axes[3].plot(temperatures, firn_thickness_li, '-o', label='COD')
 axes[3].plot(temperatures, firn_thickness_co, '-^', label='LID')
 a,b = axes[3].get_xlim()
 c3 = (a+b)/2
@@ -89,22 +89,22 @@ axes[3].legend()
 temperature = -54.8 # in degrees Celsius
 
 density_profiles_DC = []
-firn_thickness = []
+firn_thickness_li = []
 firn_thickness_co = []
 lid=[]
 cod = []
 
 # ------------ DENSITY ------------
 for rho_init in rho_inits:
-    hlr = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density, lock_in_cond='LID')
+    hlr = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density)
     density_profiles_DC.append(hlr['density'])
-    firn_thickness.append(hlr['firn_thk'])
+    firn_thickness_li.append(hlr['firn_thk_li'])
     firn_thickness_co.append(hlr['firn_thk_co'])
     lid.append(hlr['lock_in_dens'])
     cod.append(hlr['close_off_dens'])
 
 
-axes[5].plot(rho_inits*1e3, firn_thickness, '-o', label='Firn thickness')
+axes[5].plot(rho_inits*1e3, firn_thickness_li, '-o', label='Firn thickness')
 axes[5].plot(rho_inits*1e3, firn_thickness_co, '-^', label='Firn thickness')
 a,b = axes[5].get_xlim()
 c3 = (a+b)/2
@@ -123,7 +123,7 @@ normalized_indices = norm(rho_inits*1e3)
 for i, profile in enumerate(density_profiles_DC):
     color = colormap(normalized_indices[i])
     axes[2].plot(profile, hlr['depths'], color=color, label=f'Profile {i+1}', linewidth=.75, linestyle='-')
-    axes[2].scatter(lid[i], firn_thickness[i], color=color)
+    axes[2].scatter(lid[i], firn_thickness_li[i], color=color)
     axes[2].scatter(cod[i], firn_thickness_co[i], color=color, marker='^')
 
 # Add a colorbar
@@ -147,21 +147,21 @@ axes[2].grid(True)
 rho_init = 0.304 # in g/cm^3
 
 density_profiles_DC = []
-firn_thickness = []
+firn_thickness_li = []
 firn_thickness_co = []
 lid = []
 cod = []
 for accu_H2O in accus_H2O:
-    hla = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density, lock_in_cond='LID')
+    hla = hl.herron_langway_model(temperature, accu_H2O, rho_init, rho_0, ice_density)
     density_profiles_DC.append(hla['density'])
-    firn_thickness.append(hla['firn_thk'])
+    firn_thickness_li.append(hla['firn_thk_li'])
     firn_thickness_co.append(hla['firn_thk_co'])
     lid.append(hla['lock_in_dens'])
     cod.append(hla['close_off_dens'])
 
 # Plot firn_thk vs. rho_init
 
-axes[4].plot(accus_H2O*1e3, firn_thickness, '-o', label='Firn thickness')
+axes[4].plot(accus_H2O*1e3, firn_thickness_li, '-o', label='Firn thickness')
 axes[4].plot(accus_H2O*1e3, firn_thickness_co, '-^')
 a,b = axes[4].get_xlim()
 c3 = (a+b)/2
@@ -180,7 +180,7 @@ normalized_indices = norm(accus_H2O*1e3)
 for i, profile in enumerate(density_profiles_DC):
     color = colormap(normalized_indices[i])
     axes[1].plot(profile, hla['depths'], color=color, label=f'Profile {i+1}', linewidth=.75, linestyle='-')
-    axes[1].scatter(lid[i], firn_thickness[i], color=color)
+    axes[1].scatter(lid[i], firn_thickness_li[i], color=color)
     axes[1].scatter(cod[i], firn_thickness_co[i], color=color)
 
 

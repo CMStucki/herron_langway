@@ -19,14 +19,14 @@ download(
 LDC_input = np.loadtxt('LDC_model_input.csv', delimiter=',')
 LDC_age = LDC_input[:,1] * 1e-3 # Conversion yr to kyr
 LDC_temp = LDC_input[:,2] - 54.8 # Temp difference to present day + present day temperature
-LDC_accu = LDC_input[:,3] * 0.917e-2 # cm ice/yr to m H2O/yr
+LDC_accu = LDC_input[:,3] * 0.917e-2 # cm ice/yr to m w. eq/yr
 LDC_rho_surf = 0.350 # g/cm³
 
 
 DC_input = np.loadtxt('EDC_model_input.csv', delimiter=',')
 DC_age = DC_input[:,1] * 1e-3 # Conversion yr to kyr
 DC_temp = DC_input[:,2] - 54.8 # Temp difference to present day + present day temperature
-DC_accu = DC_input[:,3] * 0.917e-2 # cm ice/yr to m H2O/yr
+DC_accu = DC_input[:,3] * 0.917e-2 # cm ice/yr to m w. eq/yr
 DC_rho_surf = 0.350 # g/cm³
 
 
@@ -35,33 +35,36 @@ ice_density = 0.917 # in g/cm^3
 rho_0 = 0.55 # in g/cm^3
 
 
-# Model runs
+# Model runs : iterate coll to the herron_langway_model function for each point of the input scenario
+
+# First temperature scenario with isotope reconstruction (Landais et al. 2021)
 
 LDC12_LID_out = []
 for i in range(len(LDC_age)):
-    out = hl.herron_langway_model(LDC_temp[i], LDC_accu[i], LDC_rho_surf, rho_0, ice_density, lock_in_cond='LID')
-    LDC12_LID_out.append(out["firn_thk"])
+    out = hl.herron_langway_model(LDC_temp[i], LDC_accu[i], LDC_rho_surf, rho_0, ice_density)
+    LDC12_LID_out.append(out["firn_thk_li"])
 
 
 DC12_LID_out = []
 for i in range(len(DC_age)):
-    out = hl.herron_langway_model(DC_temp[i], DC_accu[i], DC_rho_surf, rho_0, ice_density, lock_in_cond='LID')
-    DC12_LID_out.append(out["firn_thk"])
+    out = hl.herron_langway_model(DC_temp[i], DC_accu[i], DC_rho_surf, rho_0, ice_density)
+    DC12_LID_out.append(out["firn_thk_li"])
 
+# Second temperature scenario with halved temperature diffence to present
 
 LDC6_temp = LDC_input[:,2]/2 - 54.8
 DC6_temp = DC_input[:,2]/2 - 54.8
 
 LDC6_LID_out = []
 for i in range(len(LDC_age)):
-    out = hl.herron_langway_model(LDC6_temp[i], LDC_accu[i], LDC_rho_surf, rho_0, ice_density, lock_in_cond='LID')
-    LDC6_LID_out.append(out["firn_thk"])
+    out = hl.herron_langway_model(LDC6_temp[i], LDC_accu[i], LDC_rho_surf, rho_0, ice_density)
+    LDC6_LID_out.append(out["firn_thk_li"])
 
 
 DC6_LID_out = []
 for i in range(len(DC_age)):
-    out = hl.herron_langway_model(DC6_temp[i], DC_accu[i], DC_rho_surf, rho_0, ice_density, lock_in_cond='LID')
-    DC6_LID_out.append(out["firn_thk"])
+    out = hl.herron_langway_model(DC6_temp[i], DC_accu[i], DC_rho_surf, rho_0, ice_density)
+    DC6_LID_out.append(out["firn_thk_li"])
 
 # Save outputs
 
